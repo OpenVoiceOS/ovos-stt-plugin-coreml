@@ -101,7 +101,11 @@ The first run downloads the model.
 ## Credits
 
 The models come from [NVIDIA Parakeet and other research groups](docs/models.md#sources-of-the-models).
-`scripts/download_test_audio.py` gets test clips from the `google/fleurs` dataset (CC-BY-4.0).
+`scripts/download_test_audio.py` gets the test clips from Hugging Face datasets.
+Japanese comes from `OpenSpeechHub/Common-Voice-17-Ja`.
+Vietnamese comes from `tsdocode/common_voice_13_0_vi_pseudo_labelled`.
+The other languages come from `FluidInference/fleurs`.
+For the license of a clip, read its dataset card.
 
 ## License
 

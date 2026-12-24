@@ -17,7 +17,8 @@ The default branch is `dev`.
 
 ## Build and test
 
-`.github/workflows/build_tests.yml` calls `build-tests.yml` of `OpenVoiceOS/gh-automations` on Python 3.10 to 3.13.
+`.github/workflows/build_tests.yml` calls `build-tests.yml` of `OpenVoiceOS/gh-automations`.
+The `python_versions` input of that call sets the Python versions.
 It gives no `test_path`, so it builds and installs the package and runs no test.
 The build step is:
 

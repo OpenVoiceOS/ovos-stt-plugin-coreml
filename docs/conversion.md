@@ -60,6 +60,10 @@ Set `--model-class` when the name does not tell the class.
 | `--ctc-only` | off | Hybrid model: export the CTC decoder only. |
 | `--language` | empty | A language code for `metadata.json`. The plugin does not read it. |
 
+These three options do not set where the model runs in the plugin: `--mel-encoder-cu`, `--joint-cu` and `--ctc-cu`.
+When the plugin loads a model, it uses its own [`compute_units`](configuration.md#compute-units) key.
+The TDT and RNN-T prediction network always runs on the CPU.
+
 The conversion script sets the CoreML minimum deployment target to iOS 17.
 
 ## Output
@@ -92,8 +96,8 @@ python scripts/quantize_nvidia_parakeet.py \
 
 | Script | What it does |
 |---|---|
-| `download_test_audio.py` | Downloads one test clip for each of nine languages. |
-| `spot_check_parakeet.py` | Transcribes with each converted model below `--repos-root`. It has its own decoder. |
+| `download_test_audio.py` | Downloads one test clip for each of nine languages into `scripts/test_audio/`. It skips a clip that exists, and the repository holds all nine. Add `--overwrite` to download them again. |
+| `spot_check_parakeet.py` | Transcribes with each model directory in `--repos-root` whose name matches `--pattern` (default `parakeet-*-coreml*`). The default of `--repos-root` is a fixed path on one computer, so set it. It has its own decoder. |
 | `validate_hf_models.sh` | Downloads published models and transcribes with the plugin. It needs `huggingface-cli`. |
 | `spot_check_ctc.py` | Transcribes with the CTC model in `parakeet_ctc_coreml/`, in the current directory. |
 | `compile_modelc.py` | Compiles the models in `parakeet_ctc_coreml/` and `parakeet_ctc_coreml_quantized/` next to the script. It uses `xcrun coremlcompiler`. |

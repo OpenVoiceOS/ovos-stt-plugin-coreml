@@ -80,7 +80,7 @@ A pure RNN-T model from the conversion script always returns a duration of zero.
 The plugin computes no confidence value.
 `execute` returns the text only.
 
-The `language` argument of both methods has no effect.
+The `lang` argument of `transcribe` and the `language` argument of `execute` have no effect.
 The plugin selects the model when it loads.
 
 ---
