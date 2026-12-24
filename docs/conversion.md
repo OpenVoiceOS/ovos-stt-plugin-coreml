@@ -90,7 +90,7 @@ python scripts/quantize_nvidia_parakeet.py \
 |---|---|---|
 | `--input-dir` | necessary | The model directory from the conversion. |
 | `--output-dir` | necessary | A different directory for the result. |
-| `--dtype` | `int8` | `int8`, `float16`, `4bit` or `6bit`. |
+| `--dtype` | `int8` | `int8`, `4bit` or `6bit`. The script also accepts `float16`, but then stops with a `RuntimeError`. `coremltools` has no `OpFp16Config` class. |
 
 ## Other scripts
 
@@ -99,7 +99,7 @@ python scripts/quantize_nvidia_parakeet.py \
 | `download_test_audio.py` | Downloads one test clip for each of nine languages into `scripts/test_audio/`. It skips a clip that exists, and the repository holds all nine. Add `--overwrite` to download them again. |
 | `spot_check_parakeet.py` | Transcribes with each model directory in `--repos-root` whose name matches `--pattern` (default `parakeet-*-coreml*`). The default of `--repos-root` is a fixed path on one computer, so set it. It has its own decoder. |
 | `validate_hf_models.sh` | Downloads published models and transcribes with the plugin. It needs `huggingface-cli`. |
-| `spot_check_ctc.py` | Transcribes with the CTC model in `parakeet_ctc_coreml/`, in the current directory. |
+| `spot_check_ctc.py` | Transcribes with the CTC model that `convert_to_coreml.py` writes. The current directory must hold `parakeet_ctc_coreml/`, `vocab.json` and `yc_first_minute_16k_15s.wav`. The script prints a space between all characters of the text. |
 | `compile_modelc.py` | Compiles the models in `parakeet_ctc_coreml/` and `parakeet_ctc_coreml_quantized/` next to the script. It uses `xcrun coremlcompiler`. |
 | `benchmark_rtf_tdt.py` | Measures the time of the TDT models. The code has a fixed input directory on one computer, so edit `base_dir` first. |
 | `convert_to_coreml.py` | An older converter for `parakeet-tdt_ctc-110m`: mel encoder and CTC decoder. |
