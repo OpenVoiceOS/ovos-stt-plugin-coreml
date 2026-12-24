@@ -98,11 +98,11 @@ python scripts/quantize_nvidia_parakeet.py \
 |---|---|
 | `download_test_audio.py` | Downloads one test clip for each of nine languages into `scripts/test_audio/`. It skips a clip that exists, and the repository holds all nine. Add `--overwrite` to download them again. |
 | `spot_check_parakeet.py` | Transcribes with each model directory in `--repos-root` whose name matches `--pattern` (default `parakeet-*-coreml*`). The default of `--repos-root` is a fixed path on one computer, so set it. It has its own decoder. |
-| `validate_hf_models.sh` | Downloads published models and transcribes with the plugin. It needs `huggingface-cli`. |
+| `validate_hf_models.sh` | Downloads published models and transcribes with the plugin. It needs the `huggingface-cli` command. A `huggingface-hub` release that installs only the `hf` command does not have it. |
 | `spot_check_ctc.py` | Transcribes with the CTC model that `convert_to_coreml.py` writes. The current directory must hold `parakeet_ctc_coreml/`, `vocab.json` and `yc_first_minute_16k_15s.wav`. The script prints a space between all characters of the text. |
 | `compile_modelc.py` | Compiles the models in `parakeet_ctc_coreml/` and `parakeet_ctc_coreml_quantized/` next to the script. It uses `xcrun coremlcompiler`. |
 | `benchmark_rtf_tdt.py` | Measures the time of the TDT models. The code has a fixed input directory on one computer, so edit `base_dir` first. |
-| `convert_to_coreml.py` | An older converter for `parakeet-tdt_ctc-110m`: mel encoder and CTC decoder. |
+| `convert_to_coreml.py` | An older converter for `parakeet-tdt_ctc-110m`: mel encoder and CTC decoder. Set `--audio-path` to `scripts/yc_first_minute_16k_15s.wav`, because the default path is not in the repository. |
 | `quantize_coreml.py` | Compresses the models in `parakeet_ctc_coreml/`. |
 | `convert_to_coreml_tdt.py` | An older converter for `parakeet-tdt-0.6b-v3`. It does not run: the file has an indentation error. |
 | `quantize_coreml_tdt.py` | Compresses the TDT models in `../parakeet_export/parakeet_coreml`. |
