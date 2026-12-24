@@ -155,7 +155,7 @@ Set `model_type` to `ctc` to use the CTC decoder and the language model.
 The ARPA file must obey these rules:
 
 - It is plain text. Decompress a `.gz` file first.
-- A tab separates the fields of each line.
+- A tab separates the fields of each line. In a 2-gram line, a tab must also separate the two words. KenLM writes a space there: change that space to a tab. If you do not, the plugin gives no error and uses only the 1-grams.
 - The plugin reads the 1-grams and the 2-grams, and ignores longer n-grams.
 - The words must match the model output, with the same letter case.
 
